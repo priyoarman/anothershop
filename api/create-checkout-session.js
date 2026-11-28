@@ -1,7 +1,12 @@
 import Stripe from "stripe";
-import { getCheckoutProduct, getPriceCents } from "../lib/checkoutCatalog.js";
+import {
+  getCheckoutProduct,
+  getPriceCents,
+  STORE_DISPLAY_NAME,
+  TEST_CARD_NOTICE,
+} from "../lib/checkoutCatalog.js";
 
-const CURRENCY = "dkk";
+const CURRENCY = "eur";
 
 function sendJson(res, statusCode, data) {
   res.status(statusCode).json(data);
@@ -117,7 +122,7 @@ export default async function handler(req, res) {
       line_items: validatedItems.map((item) => ({
         quantity: item.quantity,
         price_data: {
-          currency: "dkk",
+          currency: CURRENCY,
           unit_amount: item.unitAmount,
           product_data: {
             name: item.title,
@@ -126,6 +131,12 @@ export default async function handler(req, res) {
       })),
       success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/checkout/cancel`,
+      branding_settings: {
+        display_name: STORE_DISPLAY_NAME,
+      },
+      custom_text: {
+        submit: { message: TEST_CARD_NOTICE },
+      },
       ...(isValidEmail(customerEmail) && { customer_email: customerEmail }),
       metadata: {
         productIds: validatedItems.map((item) => item.id).join(","),

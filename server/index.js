@@ -6,7 +6,12 @@ import { google } from "@ai-sdk/google";
 import { groq } from "@ai-sdk/groq";
 import Stripe from "stripe";
 import { convertToModelMessages, streamText } from "ai";
-import { getCheckoutProduct, getPriceCents } from "../lib/checkoutCatalog.js";
+import {
+  getCheckoutProduct,
+  getPriceCents,
+  STORE_DISPLAY_NAME,
+  TEST_CARD_NOTICE,
+} from "../lib/checkoutCatalog.js";
 import { getProductCatalogContext } from "../lib/productCatalogRag.js";
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -157,6 +162,12 @@ async function handleCreateCheckoutSession(req, res) {
       })),
       success_url: `${appUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${appUrl}/checkout/cancel`,
+      branding_settings: {
+        display_name: STORE_DISPLAY_NAME,
+      },
+      custom_text: {
+        submit: { message: TEST_CARD_NOTICE },
+      },
       ...(isValidEmail(customerEmail) && { customer_email: customerEmail }),
       metadata: {
         productIds: validatedItems.map((item) => item.id).join(","),
