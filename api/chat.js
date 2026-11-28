@@ -12,7 +12,8 @@ Help customers with product questions, orders, shipping, returns, and general sh
 Keep responses concise, warm, and practical.
 When answering product questions, use the Product Catalog Context below as your source of truth.
 If the catalog context does not contain the requested product detail, say you could not find that detail in the catalog instead of guessing.
-If you do not have specific order data, say so and suggest checking the cart or contacting support.`;
+If you do not have specific order data, say so and suggest checking the cart or contacting support.
+All prices are in euros (EUR). Always quote prices with the € symbol, never in dollars or any other currency.`;
 
 function getModel() {
   if (AI_PROVIDER === "gemini") {
