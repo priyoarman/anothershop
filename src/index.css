@@ -1320,6 +1320,82 @@ body[data-theme="dark"] .chat-panel-floating {
 .chat-dot {
   background: var(--accent);
 }
+.chat-product-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 85%;
+}
+.chat-product-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease;
+}
+.chat-product-card:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.chat-product-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.chat-product-image-wrap {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 4px;
+  border-radius: 6px;
+  background: #fff;
+}
+.chat-product-image {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.chat-product-info {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+.chat-product-title {
+  overflow: hidden;
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-product-price {
+  color: var(--accent);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+.chat-product-arrow {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+.chat-product-card:hover .chat-product-arrow {
+  color: var(--accent);
+  transform: translateX(2px);
+}
 .chat-error {
   padding: 10px 12px;
   border-left: 2px solid #b4533c;
@@ -1482,5 +1558,68 @@ body[data-theme="dark"] .chat-error {
   }
   .account-actions .details-button {
     flex: 1 1 100%;
+  }
+}
+
+/* Genie effect: the floating chat pours out of the launcher button below it
+   (bottom-right) and is sucked back into it on close. The bottom edge narrows
+   toward the button first, then the panel shrinks into it. */
+.chat-genie {
+  transform-origin: calc(100% - 28px) calc(100% + 40px);
+  will-change: transform, clip-path, opacity;
+}
+.chat-genie.is-opening {
+  animation: chat-genie-in 520ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.chat-genie.is-closing {
+  animation: chat-genie-out 420ms cubic-bezier(0.55, 0, 0.75, 0.2) forwards;
+  pointer-events: none;
+}
+@keyframes chat-genie-in {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.12, 0.04);
+    clip-path: polygon(55% 0, 100% 0, 100% 100%, 92% 100%);
+  }
+  35% {
+    opacity: 1;
+    transform: translateY(10px) scale(0.55, 0.45);
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 72% 100%);
+  }
+  70% {
+    transform: translateY(0) scale(0.98, 1.02);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 22% 100%);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes chat-genie-out {
+  0% {
+    opacity: 1;
+    transform: none;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  35% {
+    transform: translateY(0) scale(0.98, 0.98);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 30% 100%);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(10px) scale(0.5, 0.4);
+    clip-path: polygon(25% 0, 100% 0, 100% 100%, 78% 100%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.1, 0.03);
+    clip-path: polygon(60% 0, 100% 0, 100% 100%, 94% 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-genie.is-opening,
+  .chat-genie.is-closing {
+    animation: none;
   }
 }

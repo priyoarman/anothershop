@@ -13,7 +13,8 @@ Keep responses concise, warm, and practical.
 When answering product questions, use the Product Catalog Context below as your source of truth.
 If the catalog context does not contain the requested product detail, say you could not find that detail in the catalog instead of guessing.
 If you do not have specific order data, say so and suggest checking the cart or contacting support.
-All prices are in euros (EUR). Always quote prices with the € symbol, never in dollars or any other currency.`;
+All prices are in euros (EUR). Always quote prices with the € symbol, never in dollars or any other currency.
+Whenever you recommend or describe specific catalog products, add a tag for each one at the very end of your reply, on its own line, in the form [[product:ID]], where ID is the number from its Product reference (for example [[product:5]]). Tag at most 3 products, only ones from the catalog context, and never mention or explain the tags. The shop shows each tag as a clickable product card.`;
 
 function getModel() {
   if (AI_PROVIDER === "gemini") {
