@@ -2,7 +2,9 @@
 
 An online storefront with an AI shopping assistant and Stripe test checkout, built with React and Vite.
 
-**Live demo:** https://anothershop.vercel.app/
+**Live Demo:** https://anothershop.vercel.app/
+
+https://github.com/user-attachments/assets/47be5042-af44-4d91-aa74-fb5630e686db
 
 ## What it does
 
